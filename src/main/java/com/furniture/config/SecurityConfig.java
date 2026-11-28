@@ -57,6 +57,9 @@ public class SecurityConfig {
                         .hasAnyRole("ADMIN", "EMPLOYEE")
                         .requestMatchers(HttpMethod.GET, "/api/projects/my")
                         .hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/api/work-logs/me")
+                        .hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/api/work-logs/**").hasRole("ADMIN")
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         //frontend
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
@@ -69,6 +72,7 @@ public class SecurityConfig {
                                 "/projects.html",
                                 "/sites.html",
                                 "/employees.html",
+                                "/employee-dashboard.html",
                                 "/tasks.html",
                                 "/attendance.html",
                                 "/payments.html",

@@ -121,6 +121,63 @@ async function loadDashboard() {
     }
 }
 
+// ===== Live attendance request notifications (admin dashboard) =====
+function startAttendanceNotifications() {
+    const badge = document.getElementById("attendanceNotificationBadge");
+    const toast = document.getElementById("adminNotificationToast");
+    const toastText = document.getElementById("adminNotificationText");
+    const dismiss = document.getElementById("dismissAdminNotification");
+    if (!badge || !toast) return;
+
+    const token = sessionStorage.getItem("fmsToken");
+    let knownPendingIds = null;
+    let pollInProgress = false;
+    let toastTimer = null;
+
+    if (dismiss) dismiss.addEventListener("click", () => { toast.hidden = true; });
+
+    async function refreshAttendanceNotifications() {
+        if (pollInProgress || document.hidden) return;
+        pollInProgress = true;
+        try {
+            const response = await fetch("/api/attendance-requests/pending", {
+                headers: { Authorization: `Bearer ${token}`, "Cache-Control": "no-cache" },
+                cache: "no-store"
+            });
+            if (!response.ok) return;
+            const pending = await response.json();
+            const requests = Array.isArray(pending) ? pending : [];
+            badge.textContent = String(requests.length);
+            badge.hidden = requests.length === 0;
+
+            const currentIds = new Set(requests.map(request => String(request.id)));
+            if (knownPendingIds !== null) {
+                const newlySubmitted = requests.filter(request => !knownPendingIds.has(String(request.id)));
+                if (newlySubmitted.length) {
+                    const latest = newlySubmitted[0];
+                    const employee = latest.employeeName || "An employee";
+                    const project = latest.projectName ? " · " + latest.projectName : "";
+                    if (toastText) toastText.textContent = employee + " submitted an attendance request" + project + ".";
+                    toast.hidden = false;
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => { toast.hidden = true; }, 9000);
+                }
+            }
+            knownPendingIds = currentIds;
+        } catch (error) {
+            console.error("Attendance notification check failed:", error);
+        } finally {
+            pollInProgress = false;
+        }
+    }
+
+    refreshAttendanceNotifications();
+    window.setInterval(refreshAttendanceNotifications, 10000);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshAttendanceNotifications();
+    });
+}
+
 // ===== Global Logout Handler =====
 function initLogout() {
     const logoutButton = document.getElementById("logoutButton");
@@ -143,6 +200,7 @@ function initApp() {
     
     // Priority 2: Dashboard data loading
     loadDashboard();
+    startAttendanceNotifications();
 }
 
 if (document.readyState === "loading") {

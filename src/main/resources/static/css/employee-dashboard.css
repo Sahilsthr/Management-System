@@ -4,30 +4,26 @@
 
 .attendance-remark{display:block;flex-basis:100%;width:100%;color:#9a684d;font-size:12px;line-height:1.4;margin-top:5px}
 
-/* Employee mobile navigation mirrors the admin dashboard drawer and bottom bar */
-.desktop-only{display:flex}
-.side-nav{flex:1;min-height:0;overflow-y:auto}
-.side-nav .side-label{padding:14px 12px 6px;margin:0 0 5px}
-.side-footer{padding-top:15px;border-top:1px solid var(--line);margin-top:auto}
-.side-footer button{width:100%;padding:12px;border-radius:8px;background:#fff3ed;color:#c96b3d;font-size:13px;font-weight:700}
-.mobile-bottom-nav,.sidebar-overlay{display:none}
-@media(max-width:650px){
-  .mobile-head{display:flex!important;position:fixed;top:0;left:0;width:100%;height:60px;z-index:1000;background:#fff;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.03)}
-  .mobile-head .brand{margin:0;font-size:15px}
-  .mobile-head .brand b{width:38px;height:38px;border-radius:9px}
-  .menu-toggle{display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--ink);font-size:24px;padding:7px;cursor:pointer}
-  .side{display:flex!important;position:fixed!important;top:0!important;left:-290px!important;width:270px!important;height:100vh!important;height:100dvh!important;padding:20px 18px!important;background:#fff!important;z-index:1002!important;box-shadow:5px 0 25px rgba(0,0,0,.15);transition:left .3s cubic-bezier(.4,0,.2,1)!important;justify-content:flex-start}
-  .side.open{left:0!important}
-  .side .brand.desktop-only{display:flex!important;margin:0 4px 24px}
-  .side-nav{flex:0 1 auto;overflow-y:auto}
-  .side-nav a{font-size:13px;padding:11px 14px;margin:3px 0}
-  .side-footer{flex:0 0 auto;margin-top:18px;padding-top:12px}
-  .sidebar-overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(2px);z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s}
-  .sidebar-overlay.active{opacity:1;pointer-events:auto}
-  .main{width:100%;margin:0!important;padding:80px 14px 85px!important;position:relative;z-index:10}
-  .mobile-bottom-nav{display:flex;position:fixed;bottom:0;left:0;width:100%;height:62px;background:#fff;border-top:1px solid var(--line);z-index:999;box-shadow:0 -4px 15px rgba(0,0,0,.04);justify-content:space-around;align-items:center}
-  .bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:20%;height:100%;text-decoration:none;color:#99938a;font-size:10px;font-weight:600}
-  .bottom-nav-item i{font-size:20px}
-  .bottom-nav-item.active{color:var(--accent);font-weight:700}
-  .panel,.stats{scroll-margin-top:72px}
+
+/* Employee content components inherit the shared admin dashboard shell */
+.dashboard-panel{min-height:0;margin-bottom:20px;padding:24px}
+.dashboard-panel h2{font-size:16px}
+.dashboard-panel p{line-height:1.6}
+.stats-grid .stat-card{min-width:0}
+.stats-grid .stat-card h2{margin:10px 0 4px}
+.dashboard-panel .section-head{margin-bottom:20px}
+.dashboard-panel .section-head h2{font-size:16px}
+.dashboard-panel .section-head p{font-size:12px}
+.dashboard-panel input,.dashboard-panel select,.dashboard-panel textarea{font-family:inherit}
+@media(max-width:768px){
+ .dashboard-panel{padding:18px}
+ .stats-grid{grid-template-columns:1fr!important;gap:12px}
+ .stats-grid .stat-card{padding:16px}
+ .stats-grid .stat-card h2{font-size:24px}
+ .task-row{align-items:flex-start;flex-direction:column}
+ .task-meta{width:100%;justify-content:space-between}
+ .project-grid,.inline-form,.form-grid{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .inline-form .primary{width:100%}
+ .work-card-top{flex-wrap:wrap}
 }

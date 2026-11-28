@@ -4,6 +4,7 @@ async function api(url,options={}){const res=await fetch(url,{...options,headers
 function msg(id,text,error=false){$(id).textContent=text;$(id).style.color=error?"#c94b45":"#438a61"}
 function date(v){return v?new Date(v+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"}
 function logout(){sessionStorage.removeItem("fmsToken");sessionStorage.removeItem("fmsUser");location.replace("/login.html")}
+$("logoutButton").onclick=logout;
 function initEmployeeNavigation(){
  const sidebar=$("sidebar"),overlay=$("sidebarOverlay"),toggle=$("menuToggle"),more=$("openMobileMenu");
  const toggleSidebar=(e)=>{if(e)e.preventDefault();sidebar?.classList.toggle("open");overlay?.classList.toggle("active")};

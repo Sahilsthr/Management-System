@@ -6,4 +6,5 @@ import java.util.List;
 
 public record EmployeeWorkLogResponse(Long id, String employeeName, String employeeCode,
         String projectName, String siteName, String description, Integer progressPercent,
-        BigDecimal hoursWorked, List<String> photos, LocalDateTime createdAt) {}
+        BigDecimal hoursWorked, List<String> photos, LocalDateTime createdAt,
+        String reviewStatus, String adminRemarks, LocalDateTime reviewedAt, String reviewedBy) {}

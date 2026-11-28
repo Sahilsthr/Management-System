@@ -1,6 +1,7 @@
 package com.furniture.service;
 
 import java.util.Base64;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Service;
@@ -62,6 +63,7 @@ public class EmployeeWorkLogService {
         log.setHoursWorked(request.getHoursWorked());
         log.setSiteName(request.getSiteName()==null?null:request.getSiteName().trim());
         log.setPhotosJson(String.join("\n", request.getPhotos()));
+        log.setReviewStatus("PENDING");
         return map(logRepository.save(log));
     }
     @Transactional(readOnly=true)
@@ -72,12 +74,34 @@ public class EmployeeWorkLogService {
     public List<EmployeeWorkLogResponse> all() {
         return logRepository.findAllByOrderByCreatedAtDesc().stream().map(this::map).toList();
     }
+    @Transactional
+    public EmployeeWorkLogResponse review(Long id, String email, ReviewEmployeeWorkLogRequest request) {
+        String status=request.getStatus()==null?"":request.getStatus().trim().toUpperCase();
+        if(!status.equals("APPROVED") && !status.equals("REJECTED"))
+            throw new BadRequestException("Review status must be APPROVED or REJECTED");
+        String remarks=request.getRemarks()==null?"":request.getRemarks().trim();
+        if(status.equals("REJECTED") && remarks.isBlank())
+            throw new BadRequestException("Please add a remark when rejecting an update");
+        if(remarks.length()>1000)
+            throw new BadRequestException("Remarks must be 1000 characters or fewer");
+        EmployeeWorkLog log=logRepository.findById(id)
+            .orElseThrow(()->new ResourceNotFoundException("Work update not found"));
+        User reviewer=userRepository.findByEmailIgnoreCase(email)
+            .orElseThrow(()->new ResourceNotFoundException("Admin user not found"));
+        log.setReviewStatus(status);
+        log.setAdminRemarks(remarks.isBlank()?null:remarks);
+        log.setReviewedAt(LocalDateTime.now());
+        log.setReviewedBy(reviewer.getName());
+        return map(logRepository.save(log));
+    }
     private EmployeeWorkLogResponse map(EmployeeWorkLog log) {
         List<String> photos = log.getPhotosJson()==null || log.getPhotosJson().isBlank()
             ? List.of() : List.of(log.getPhotosJson().split("\\n"));
         Employee e=log.getEmployee();
         return new EmployeeWorkLogResponse(log.getId(),e.getUser().getName(),e.getEmployeeCode(),
             log.getProject()==null?null:log.getProject().getProjectName(),log.getSiteName(),
-            log.getDescription(),log.getProgressPercent(),log.getHoursWorked(),photos,log.getCreatedAt());
+            log.getDescription(),log.getProgressPercent(),log.getHoursWorked(),photos,log.getCreatedAt(),
+            log.getReviewStatus()==null?"PENDING":log.getReviewStatus(),log.getAdminRemarks(),
+            log.getReviewedAt(),log.getReviewedBy());
     }
 }

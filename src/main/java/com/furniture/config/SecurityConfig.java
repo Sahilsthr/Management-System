@@ -73,6 +73,7 @@ public class SecurityConfig {
                                 "/sites.html",
                                 "/employees.html",
                                 "/employee-dashboard.html",
+                                "/employee-work-logs.html",
                                 "/tasks.html",
                                 "/attendance.html",
                                 "/payments.html",

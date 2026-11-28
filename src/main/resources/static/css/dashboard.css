@@ -361,6 +361,23 @@ body {
         display: flex !important;
         flex-direction: column !important;
         padding: 20px 18px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        justify-content: flex-start !important;
+    }
+
+    /* Keep the menu content compact; don't stretch it to push Logout
+       all the way to the bottom of a tall phone screen. */
+    .sidebar-nav {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    .sidebar-footer {
+        flex: 0 0 auto !important;
+        margin-top: 18px !important;
+        padding-top: 12px !important;
     }
 
     /* Triggered by JS when opening menu */

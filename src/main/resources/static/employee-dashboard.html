@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Workspace | Furniture Management</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="css/employee-dashboard.css">
+<script src="js/employee-dashboard.js" defer></script>
+</head>
+<body>
+<header class="mobile-head"><div class="brand"><b>F</b><span>Furniture Management</span></div><button id="logoutTop" aria-label="Logout"><i class="ri-logout-box-r-line"></i></button></header>
+<aside class="side"><div class="brand"><b>F</b><span>Furniture<br>Management</span></div><div class="side-label">EMPLOYEE WORKSPACE</div><a class="active" href="#overview"><i class="ri-dashboard-line"></i> My Dashboard</a><a href="#tasks"><i class="ri-task-line"></i> My Tasks</a><a href="#projects"><i class="ri-folder-line"></i> My Projects</a><a href="#attendance"><i class="ri-calendar-check-line"></i> Attendance</a><a href="#worklog"><i class="ri-camera-line"></i> Daily Work Update</a><button id="logoutButton"><i class="ri-logout-box-r-line"></i> Logout</button></aside>
+<main class="main">
+<header class="page-head"><div><p class="eyebrow">EMPLOYEE WORKSPACE</p><h1 id="welcome">My Dashboard</h1><p class="muted">Your tasks, assigned projects and daily progress.</p></div><div class="profile"><span id="avatar">E</span><div><strong id="employeeName">Employee</strong><small id="employeeDesignation">Team member</small></div></div></header>
+<section id="overview" class="stats">
+<article><small>Assigned Tasks</small><strong id="taskCount">—</strong><span>Tasks assigned to you</span></article>
+<article><small>In Progress</small><strong id="progressCount">—</strong><span>Currently working on</span></article>
+<article><small>Completed</small><strong id="completedCount">—</strong><span>Tasks completed</span></article>
+<article><small>Attendance Records</small><strong id="attendanceCount">—</strong><span>Approved attendance entries</span></article>
+</section>
+<section id="tasks" class="panel"><div class="section-head"><div><h2>My Tasks</h2><p>Update the status of your assigned work.</p></div><span class="tag">Assigned to me</span></div><div id="taskList" class="task-list"><p class="empty">Loading your tasks…</p></div></section>
+<section id="projects" class="panel"><div class="section-head"><div><h2>My Projects</h2><p>Only projects assigned to your account.</p></div></div><div id="projectList" class="project-grid"><p class="empty">Loading projects…</p></div></section>
+<section id="attendance" class="panel"><div class="section-head"><div><h2>Attendance</h2><p>View your records and request attendance correction.</p></div></div><form id="attendanceForm" class="inline-form"><label>Project<select id="attendanceProject" required><option value="">Select assigned project</option></select></label><label>Date<input id="attendanceDate" type="date" required></label><button class="primary">Submit Request</button></form><p id="attendanceMessage" class="message"></p><div id="attendanceHistory" class="history"></div></section>
+<section id="worklog" class="panel"><div class="section-head"><div><h2>Daily Work Update</h2><p>Share your completed work with 1–5 photos for admin verification.</p></div></div><form id="workLogForm" class="form-grid"><label>Project (optional)<select id="workProject"><option value="">General work / no project</option></select></label><label>Site / Location (optional)<input id="workSite" maxlength="255" placeholder="Enter site or location"></label><label class="wide">Work description<textarea id="workDescription" rows="3" maxlength="2000" required placeholder="Describe the work completed today…"></textarea></label><label>Progress completed (%)<input id="workProgress" type="number" min="0" max="100" value="0" required></label><label>Working hours<input id="workHours" type="number" min="0.1" max="24" step="0.1" required placeholder="e.g. 8"></label><label class="wide">Work photos (1–5, JPG/PNG/WEBP, max 1.5 MB each)<input id="workPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small id="photoHint">Select at least one photo.</small><div id="photoPreview" class="photo-preview"></div></label><div class="wide"><button class="primary" id="submitWorkLog">Submit Daily Update</button><p id="workLogMessage" class="message"></p></div></form><div class="section-head history-head"><div><h3>My Previous Updates</h3></div></div><div id="workLogHistory" class="work-history"><p class="empty">Loading updates…</p></div></section>
+</main>
+<script></script>
+</body></html>

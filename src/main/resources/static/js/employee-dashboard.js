@@ -4,7 +4,21 @@ async function api(url,options={}){const res=await fetch(url,{...options,headers
 function msg(id,text,error=false){$(id).textContent=text;$(id).style.color=error?"#c94b45":"#438a61"}
 function date(v){return v?new Date(v+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"}
 function logout(){sessionStorage.removeItem("fmsToken");sessionStorage.removeItem("fmsUser");location.replace("/login.html")}
-$("logoutButton").onclick=logout;$("logoutTop").onclick=logout;
+$("logoutButton").onclick=logout;
+function initEmployeeNavigation(){
+ const sidebar=$("sidebar"),overlay=$("sidebarOverlay"),toggle=$("menuToggle"),more=$("openMobileMenu");
+ const close=()=>{sidebar?.classList.remove("open");overlay?.classList.remove("active")};
+ const open=()=>{sidebar?.classList.add("open");overlay?.classList.add("active")};
+ toggle?.addEventListener("click",()=>sidebar?.classList.contains("open")?close():open());
+ more?.addEventListener("click",e=>{e.preventDefault();open()});
+ overlay?.addEventListener("click",close);
+ document.querySelectorAll(".side-nav a").forEach(a=>a.addEventListener("click",close));
+ document.querySelectorAll(".bottom-nav-item[href^='#']").forEach(a=>a.addEventListener("click",()=>{
+  document.querySelectorAll(".bottom-nav-item").forEach(x=>x.classList.remove("active"));
+  a.classList.add("active");
+ }));
+}
+initEmployeeNavigation();
 async function init(){if(!token){logout();return}try{const user=await api("/api/auth/me");if(user.role!=="EMPLOYEE"){location.replace("/admin-dashboard.html");return}
 profile=await api("/api/employees/me");$("profileName").value=profile.employeeName||user.name||"";$("profileEmail").value=profile.email||user.email||"";$("profileDesignation").value=profile.designation||"";$("profilePhone").value=user.phone||"";$("profileEmployment").textContent="Employee ID: "+profile.employeeCode+" · Joined: "+date(profile.joiningDate);$("employeeName").textContent=profile.employeeName||user.name||"Employee";$("employeeDesignation").textContent=(profile.designation||"Employee")+" · "+(profile.employeeCode||"");$("avatar").textContent=($("employeeName").textContent[0]||"E").toUpperCase();$("welcome").textContent="Welcome, "+$("employeeName").textContent;
 const [p,t,a,w]=await Promise.all([api("/api/projects/my"),api("/api/tasks/my"),api("/api/attendances/employee/"+profile.id),api("/api/work-logs/me")]);projects=Array.isArray(p)?p:[];tasks=Array.isArray(t)?t:[];renderProjects();renderTasks();$("taskCount").textContent=tasks.length;$("progressCount").textContent=tasks.filter(x=>x.status==="IN_PROGRESS").length;$("completedCount").textContent=tasks.filter(x=>x.status==="COMPLETED").length;$("attendanceCount").textContent=Array.isArray(a)?a.length:0;fillProjects();renderWorkLogs(w||[]);loadRequests();loadDocuments();}catch(e){console.error(e);if(/401|token|Login/i.test(e.message)){logout();return}document.querySelector(".main").insertAdjacentHTML("afterbegin",'<div class="panel">'+e.message+'</div>')}}

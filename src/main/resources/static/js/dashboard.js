@@ -1,3 +1,27 @@
+// ===== Keep the correct page highlighted in both navigation bars =====
+function setActiveNavigation() {
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(".nav-link, .bottom-nav-item").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || href === "#" || href.startsWith("javascript:")) {
+            link.classList.remove("active");
+            link.removeAttribute("aria-current");
+            return;
+        }
+
+        const linkPage = new URL(href, window.location.href).pathname.split("/").pop();
+        const isCurrentPage = linkPage === currentPage;
+
+        link.classList.toggle("active", isCurrentPage);
+        if (isCurrentPage) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
 // ===== Universal Mobile Navigation Drawer Handler =====
 function initMobileNavigation() {
     const menuToggle = document.getElementById("menuToggle");
@@ -113,6 +137,7 @@ function initLogout() {
 // ===== Safe App Initialization =====
 function initApp() {
     // Priority 1: Navigation binding pehle ensure karein
+    setActiveNavigation();
     initMobileNavigation();
     initLogout();
     

@@ -899,6 +899,7 @@
 .calendar-legend-dot.present { background: #62a276; }
 .calendar-legend-dot.absent { background: #d77970; }
 .calendar-legend-dot.mixed { background: #d4a45c; }
+.calendar-legend-dot.today { background: #d97745; }
 
 .attendance-day-card {
     display: flex;

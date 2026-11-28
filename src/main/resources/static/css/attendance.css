@@ -811,7 +811,10 @@
 }
 
 .calendar-day-count {
+    display: inline-block;
     align-self: flex-start;
+    box-sizing: border-box;
+    max-width: 100%;
     padding: 3px 6px;
     border-radius: 20px;
     background: #f3f0ec;
@@ -819,6 +822,8 @@
     font-size: 9px;
     font-weight: 800;
     line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .calendar-day.has-present {

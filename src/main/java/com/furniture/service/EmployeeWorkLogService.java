@@ -6,8 +6,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.furniture.dto.*;
 import com.furniture.entity.*;
 import com.furniture.exception.BadRequestException;
@@ -22,14 +20,12 @@ public class EmployeeWorkLogService {
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
     private final ProjectEmployeeRepository projectEmployeeRepository;
-    private final ObjectMapper objectMapper;
 
     public EmployeeWorkLogService(EmployeeWorkLogRepository logRepository, EmployeeRepository employeeRepository,
             UserRepository userRepository, ProjectRepository projectRepository,
-            ProjectEmployeeRepository projectEmployeeRepository, ObjectMapper objectMapper) {
+            ProjectEmployeeRepository projectEmployeeRepository) {
         this.logRepository=logRepository; this.employeeRepository=employeeRepository; this.userRepository=userRepository;
         this.projectRepository=projectRepository; this.projectEmployeeRepository=projectEmployeeRepository;
-        this.objectMapper=objectMapper;
     }
     private Employee employeeFor(String email) {
         User user=userRepository.findByEmailIgnoreCase(email)
@@ -66,8 +62,7 @@ public class EmployeeWorkLogService {
         log.setProgressPercent(request.getProgressPercent());
         log.setHoursWorked(request.getHoursWorked());
         log.setSiteName(request.getSiteName()==null?null:request.getSiteName().trim());
-        try { log.setPhotosJson(objectMapper.writeValueAsString(request.getPhotos())); }
-        catch(Exception ex) { throw new BadRequestException("Unable to process photos"); }
+        log.setPhotosJson(String.join("\n", request.getPhotos()));
         return map(logRepository.save(log));
     }
     @Transactional(readOnly=true)

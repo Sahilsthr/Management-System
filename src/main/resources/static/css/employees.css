@@ -477,3 +477,21 @@
     }
 
 }
+
+/* Employee heading actions */
+.employee-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.employee-heading-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+@media (max-width: 768px) {
+    .employee-heading-actions { width: 100%; }
+    .employee-heading-actions > * { flex: 1 1 100%; text-align: center; }
+}

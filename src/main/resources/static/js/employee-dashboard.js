@@ -4,18 +4,20 @@ async function api(url,options={}){const res=await fetch(url,{...options,headers
 function msg(id,text,error=false){$(id).textContent=text;$(id).style.color=error?"#c94b45":"#438a61"}
 function date(v){return v?new Date(v+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"}
 function logout(){sessionStorage.removeItem("fmsToken");sessionStorage.removeItem("fmsUser");location.replace("/login.html")}
-$("logoutButton").onclick=logout;
 function initEmployeeNavigation(){
  const sidebar=$("sidebar"),overlay=$("sidebarOverlay"),toggle=$("menuToggle"),more=$("openMobileMenu");
+ const toggleSidebar=(e)=>{if(e)e.preventDefault();sidebar?.classList.toggle("open");overlay?.classList.toggle("active")};
+ toggle?.addEventListener("click",toggleSidebar);
+ more?.addEventListener("click",toggleSidebar);
+ overlay?.addEventListener("click",toggleSidebar);
+ const links=document.querySelectorAll(".nav-link,.bottom-nav-item");
  const close=()=>{sidebar?.classList.remove("open");overlay?.classList.remove("active")};
- const open=()=>{sidebar?.classList.add("open");overlay?.classList.add("active")};
- toggle?.addEventListener("click",()=>sidebar?.classList.contains("open")?close():open());
- more?.addEventListener("click",e=>{e.preventDefault();open()});
- overlay?.addEventListener("click",close);
- document.querySelectorAll(".side-nav a").forEach(a=>a.addEventListener("click",close));
- document.querySelectorAll(".bottom-nav-item[href^='#']").forEach(a=>a.addEventListener("click",()=>{
-  document.querySelectorAll(".bottom-nav-item").forEach(x=>x.classList.remove("active"));
-  a.classList.add("active");
+ document.querySelectorAll(".nav-link").forEach(link=>link.addEventListener("click",close));
+ links.forEach(link=>link.addEventListener("click",()=>{
+  const target=link.getAttribute("href");
+  if(!target||target==="#")return;
+  document.querySelectorAll(".nav-link,.bottom-nav-item").forEach(item=>item.classList.remove("active"));
+  document.querySelectorAll(".nav-link,.bottom-nav-item").forEach(item=>{if(item.getAttribute("href")===target)item.classList.add("active")});
  }));
 }
 initEmployeeNavigation();

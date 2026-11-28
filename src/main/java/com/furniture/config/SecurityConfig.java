@@ -75,6 +75,7 @@ public class SecurityConfig {
                                 "/employees.html",
                                 "/employee-dashboard.html",
                                 "/employee-work-logs.html",
+                                "/employee-documents.html",
                                 "/tasks.html",
                                 "/attendance.html",
                                 "/payments.html",

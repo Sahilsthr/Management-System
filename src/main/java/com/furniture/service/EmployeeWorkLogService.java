@@ -3,7 +3,6 @@ package com.furniture.service;
 import java.util.Base64;
 import java.util.List;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.furniture.dto.*;
@@ -74,9 +73,8 @@ public class EmployeeWorkLogService {
         return logRepository.findAllByOrderByCreatedAtDesc().stream().map(this::map).toList();
     }
     private EmployeeWorkLogResponse map(EmployeeWorkLog log) {
-        List<String> photos;
-        try { photos=log.getPhotosJson()==null?List.of():objectMapper.readValue(log.getPhotosJson(),new TypeReference<List<String>>(){}); }
-        catch(Exception ex) { photos=List.of(); }
+        List<String> photos = log.getPhotosJson()==null || log.getPhotosJson().isBlank()
+            ? List.of() : List.of(log.getPhotosJson().split("\\n"));
         Employee e=log.getEmployee();
         return new EmployeeWorkLogResponse(log.getId(),e.getUser().getName(),e.getEmployeeCode(),
             log.getProject()==null?null:log.getProject().getProjectName(),log.getSiteName(),

@@ -43,8 +43,9 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/**").hasRole("ADMIN")
                         
                         .requestMatchers("/api/auth/me").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/employees/me")
-                        .hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/api/employees/me").hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/api/employee-documents/me").hasAnyRole("ADMIN", "EMPLOYEE")
+                        .requestMatchers("/api/employee-documents/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/attendance-requests")
                         .hasAnyRole("ADMIN", "EMPLOYEE")
                         .requestMatchers(HttpMethod.GET, "/api/attendance-requests/employee/**")

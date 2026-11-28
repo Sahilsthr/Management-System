@@ -137,14 +137,15 @@ loginForm.addEventListener("submit", async (event) => {
 
         }
 
-        // Employee dashboard is not ready yet
+        if (user.role === "EMPLOYEE") {
+            window.location.replace("/employee-dashboard.html");
+            return;
+        }
+
         sessionStorage.removeItem("fmsToken");
         sessionStorage.removeItem("fmsUser");
-
-        loginMessage.textContent =
-            "Employee dashboard is under development.";
-
-        loginMessage.style.color = "#d97745";
+        loginMessage.textContent = "This account does not have dashboard access.";
+        loginMessage.style.color = "#d9534f";
 
     } catch (error) {
 

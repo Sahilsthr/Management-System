@@ -78,6 +78,10 @@
                     <h2>Dashboard</h2>
                     <p>Welcome back to your workspace.</p>
                 </div>
+                <a class="notification-button" id="attendanceNotificationButton" href="attendance.html" aria-label="Attendance notifications" title="Attendance requests">
+                    <i class="ri-notification-3-line"></i>
+                    <span class="notification-badge" id="attendanceNotificationBadge" hidden>0</span>
+                </a>
                 <div class="profile-info">
                     <div class="profile-avatar">A</div>
                     <div>
@@ -164,6 +168,13 @@
                 </div>
             </section>
         </main>
+
+        <div class="admin-notification-toast" id="adminNotificationToast" role="status" aria-live="polite" hidden>
+            <span class="notification-toast-icon"><i class="ri-calendar-check-line"></i></span>
+            <span class="notification-toast-copy"><strong>New attendance request</strong><small id="adminNotificationText">An employee submitted an attendance request.</small></span>
+            <a href="attendance.html">Review</a>
+            <button type="button" id="dismissAdminNotification" aria-label="Dismiss notification"><i class="ri-close-line"></i></button>
+        </div>
 
         <!-- Mobile Bottom Navigation Bar -->
         <nav class="mobile-bottom-nav">

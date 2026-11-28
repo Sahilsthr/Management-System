@@ -20,4 +20,9 @@ public class EmployeeWorkLogController {
     public List<EmployeeWorkLogResponse> mine(Authentication auth){return service.mine(auth.getName());}
     @GetMapping
     public List<EmployeeWorkLogResponse> all(){return service.all();}
+    @PatchMapping("/{id}/review")
+    public EmployeeWorkLogResponse review(@PathVariable Long id,
+            @RequestBody ReviewEmployeeWorkLogRequest request, Authentication auth) {
+        return service.review(id,auth.getName(),request);
+    }
 }

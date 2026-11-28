@@ -27,3 +27,20 @@
  .inline-form .primary{width:100%}
  .work-card-top{flex-wrap:wrap}
 }
+
+/* Form controls: keep entered text regular-weight, not as bold as labels. */
+.dashboard-container input,
+.dashboard-container select,
+.dashboard-container textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400 !important;
+    line-height: 1.45;
+}
+.dashboard-container input::placeholder,
+.dashboard-container textarea::placeholder {
+    font-weight: 400;
+    color: #aaa49b;
+}
+.dashboard-container label {
+    font-weight: 600;
+}

@@ -195,14 +195,67 @@ function renderProjects(projects) {
     row.appendChild(createCell(formatCurrency(project.totalAmount)));
 
     const statusCell = document.createElement("td");
-    const statusBadge = document.createElement("span");
-    statusBadge.className = `status-badge ${getStatusClass(project.projectStatus)}`;
-    statusBadge.textContent = formatStatus(project.projectStatus);
+    const statusSelect = document.createElement("select");
+    statusSelect.className = `project-status-select ${getStatusClass(project.projectStatus)}`;
+    statusSelect.setAttribute("aria-label", `Change status for ${project.projectName}`);
 
-    statusCell.appendChild(statusBadge);
+    [
+      ["PLANNED", "Planned"],
+      ["IN_PROGRESS", "In Progress"],
+      ["COMPLETED", "Completed"],
+      ["CANCELLED", "Cancelled"]
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value = project.projectStatus;
+    statusSelect.addEventListener("change", () => updateProjectStatus(project.id, statusSelect));
+    statusCell.appendChild(statusSelect);
     row.appendChild(statusCell);
     projectsTableBody.appendChild(row);
   });
+}
+
+
+// ===== Update Project Status =====
+
+async function updateProjectStatus(projectId, statusSelect) {
+  const previousStatus = allProjects.find(project => project.id === projectId)?.projectStatus;
+  const newStatus = statusSelect.value;
+
+  statusSelect.disabled = true;
+  try {
+    const response = await fetch(`/api/projects/${projectId}/status`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${getToken()}`
+      },
+      body: JSON.stringify({ projectStatus: newStatus })
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to update project status.");
+    }
+
+    const project = allProjects.find(item => item.id === projectId);
+    if (project) project.projectStatus = data.projectStatus || newStatus;
+
+    statusSelect.value = data.projectStatus || newStatus;
+    statusSelect.className = `project-status-select ${getStatusClass(statusSelect.value)}`;
+    updateStatistics();
+    showMessage(`Project status changed to ${formatStatus(statusSelect.value)}.`, "#27864a");
+  } catch (error) {
+    statusSelect.value = previousStatus || "PLANNED";
+    statusSelect.className = `project-status-select ${getStatusClass(statusSelect.value)}`;
+    showMessage(error.message, "#d9534f");
+  } finally {
+    statusSelect.disabled = false;
+  }
 }
 
 

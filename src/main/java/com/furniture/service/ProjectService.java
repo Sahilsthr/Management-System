@@ -74,6 +74,26 @@ public class ProjectService {
         return projectRepository.save(project);
     }
 
+    @Transactional
+    public Project updateProjectStatus(Long id, String requestedStatus) {
+        if (requestedStatus == null || requestedStatus.isBlank()) {
+            throw new BadRequestException("Project status is required");
+        }
+
+        ProjectStatus status;
+        try {
+            status = ProjectStatus.valueOf(requestedStatus.trim().toUpperCase());
+        } catch (IllegalArgumentException ex) {
+            throw new BadRequestException("Invalid project status");
+        }
+
+        Project project = projectRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Project not found with id " + id));
+        project.setProjectStatus(status);
+        return projectRepository.save(project);
+    }
+
     @Transactional(readOnly = true)
     public List<Project> getAllProject() {
         return projectRepository.findAll();
